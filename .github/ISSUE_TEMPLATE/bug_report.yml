@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a reproducible defect in the private engineering-review build
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include API keys, meeting audio, transcripts, personal data, customer names, local usernames, or confidential paths. For vulnerabilities, follow SECURITY.md instead.
+  - type: checkboxes
+    id: private_review
+    attributes:
+      label: Private-review checks
+      options:
+        - label: I removed credentials, meeting content, personal data, and confidential information.
+          required: true
+        - label: This is a product defect, not a vulnerability or rights/provenance report.
+          required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Observed outcome
+      description: Describe what happened using sanitized details.
+      placeholder: The local interface showed…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome
+      placeholder: I expected…
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: Use a synthetic or authorized fixture; do not attach real meeting content.
+      placeholder: |
+        1. Start the app with…
+        2. Choose…
+        3. Observe…
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+      description: Commit hash or private release label, if known.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, and browser or CLI.
+      placeholder: Windows 11, Python 3.12, Edge…
+    validations:
+      required: true
+  - type: textarea
+    id: sanitized_diagnostics
+    attributes:
+      label: Sanitized diagnostics
+      description: Include stable error codes or redacted logs only after manual review.
+      render: text

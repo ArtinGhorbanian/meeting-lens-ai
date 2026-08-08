@@ -1,0 +1,33 @@
+name: Setup or usage question
+description: Ask a sanitized question about the private local build
+title: "[Question]: "
+labels:
+  - question
+body:
+  - type: checkboxes
+    id: safe_content
+    attributes:
+      label: Data check
+      options:
+        - label: I will not include credentials, meeting content, personal data, confidential paths, or vulnerability details.
+          required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: attempted
+    attributes:
+      label: What have you tried?
+      description: Include sanitized commands and stable error codes.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Operating system, Python 3.12.x, browser or CLI
+    validations:
+      required: true

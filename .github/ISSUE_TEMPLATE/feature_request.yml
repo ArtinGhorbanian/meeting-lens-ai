@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose a bounded improvement for private engineering review
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Product ideas do not change the private-only rights status. Do not submit third-party material or confidential client requirements.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Reviewable problem
+      description: Describe the operator problem without identifying a real person or client.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe behavior and acceptance criteria, not only a visual preference.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Privacy, security, cost, and accessibility impact
+      description: Explain new data, permissions, provider calls, persistence, or interaction risk.
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Provenance and third-party material
+      description: List any template, asset, snippet, dependency, model, dataset, or prior implementation involved. Write "None" if none.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

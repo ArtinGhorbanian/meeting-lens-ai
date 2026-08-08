@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">Meeting Lens AI private engineering review</title>
+  <desc id="description">An original abstract signal-and-document banner marked Private engineering review, AIONEX.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b14"/>
+      <stop offset="0.58" stop-color="#10162a"/>
+      <stop offset="1" stop-color="#071e27"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" rx="32" fill="url(#background)"/>
+  <g opacity="0.16" stroke="#a5b4fc" stroke-width="1">
+    <path d="M0 96H1280M0 176H1280M0 256H1280M0 336H1280M0 416H1280M0 496H1280M0 576H1280"/>
+    <path d="M80 0V640M160 0V640M240 0V640M320 0V640M400 0V640M480 0V640M560 0V640M640 0V640M720 0V640M800 0V640M880 0V640M960 0V640M1040 0V640M1120 0V640M1200 0V640"/>
+  </g>
+
+  <ellipse cx="960" cy="306" rx="250" ry="250" fill="url(#glow)" filter="url(#soft)"/>
+  <g transform="translate(930 300)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="178" stroke="#8b5cf6" stroke-opacity="0.24" stroke-width="2"/>
+    <circle r="126" stroke="#22d3ee" stroke-opacity="0.42" stroke-width="2" stroke-dasharray="7 15"/>
+    <circle r="73" fill="#0d1425" stroke="url(#accent)" stroke-width="3"/>
+    <path d="M-128 24C-104 24-104-42-80-42S-56 68-32 68-8-72 16-72 40 47 64 47 88-18 112-18 136 24 160 24" stroke="url(#accent)" stroke-width="8"/>
+    <circle cx="-128" cy="24" r="7" fill="#8b5cf6" stroke="none"/>
+    <circle cx="160" cy="24" r="7" fill="#22d3ee" stroke="none"/>
+  </g>
+
+  <g transform="translate(88 92)">
+    <rect width="270" height="40" rx="20" fill="#ffffff" fill-opacity="0.07" stroke="#c4b5fd" stroke-opacity="0.38"/>
+    <circle cx="23" cy="20" r="5" fill="#22d3ee"/>
+    <text x="40" y="26" fill="#dbeafe" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="1.2">PRIVATE REVIEW WORKSPACE</text>
+  </g>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <text x="88" y="245" fill="#f8fafc" font-size="68" font-weight="760" letter-spacing="-2">Meeting Lens AI</text>
+    <rect x="88" y="274" width="430" height="7" rx="3.5" fill="url(#accent)"/>
+    <text x="88" y="340" fill="#cbd5e1" font-size="27" font-weight="500">From conversation to reviewable action.</text>
+    <text x="88" y="386" fill="#94a3b8" font-size="20">Timestamped transcription · structured evidence · human review</text>
+
+    <rect x="88" y="468" width="474" height="64" rx="14" fill="#050711" fill-opacity="0.62" stroke="#475569"/>
+    <text x="112" y="507" fill="#e2e8f0" font-size="20" font-weight="650">Private engineering review · AIONEX</text>
+  </g>
+
+  <path d="M0 610C290 564 398 640 678 600S1042 540 1280 592V640H0Z" fill="#22d3ee" fill-opacity="0.07"/>
+</svg>
