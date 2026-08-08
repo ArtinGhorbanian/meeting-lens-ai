@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080a0f">
+    <meta name="description" content="Evidence-grounded meeting transcription and structured analysis through a locally run OpenAI workflow">
+    <meta name="app-max-upload" content="{{ max_upload_mb }}">
+    <title>Meeting Lens AI | Transcribe, Analyze, and Act</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="tech-grid" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <a class="brand" href="#main-content" aria-label="Meeting Lens AI home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false">
+                    <path d="M12 25.5a12 12 0 0 1 24 0v5.25a6.25 6.25 0 0 1-6.25 6.25H27v-5.5h5.5v-6a8.5 8.5 0 0 0-17 0v6H21V37h-2.75A6.25 6.25 0 0 1 12 30.75Z"/>
+                    <path d="M21 15.5h6v13h-6z" class="brand-mark-cut"/>
+                    <circle cx="24" cy="10.5" r="3" class="brand-mark-dot"/>
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <strong>Meeting Lens <b>AI</b></strong>
+                <small>Meeting intelligence workspace</small>
+            </span>
+        </a>
+
+        <div class="topbar-actions">
+            <div class="review-pill" title="Private rights-review build. Not for redistribution.">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 5.2v5.9c0 4.8 3.1 9.1 7.5 10.4 4.4-1.3 7.5-5.6 7.5-10.4V5.2L12 2Zm0 3.1 4.7 2v4c0 3.2-1.9 6.2-4.7 7.4-2.8-1.2-4.7-4.2-4.7-7.4v-4l4.7-2Z"/></svg>
+                <span>Private rights-review build</span>
+            </div>
+            <div class="privacy-pill">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4.5 5.2v5.9c0 4.8 3.1 9.1 7.5 10.4 4.4-1.3 7.5-5.6 7.5-10.4V5.2L12 2Zm0 3.1 4.7 2v4c0 3.2-1.9 6.2-4.7 7.4-2.8-1.2-4.7-4.2-4.7-7.4v-4l4.7-2Zm-.9 3.1v3h-2v2h2v2h2v-2h2v-2h-2v-3h-2Z"/></svg>
+                <span>API key stays server-side</span>
+            </div>
+            <div class="health-pill" id="health-pill" aria-live="polite">
+                <span class="health-dot"></span>
+                <span id="health-text">Checking service</span>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    <span class="eyebrow-pulse"></span>
+                    Evidence-grounded transcription + structured intelligence
+                </div>
+                <h1 id="hero-title">Turn every conversation into an <span>actionable brief</span></h1>
+                <p>
+                    Upload a meeting or record audio. Meeting Lens creates a time-coded transcript and extracts
+                    an executive summary, decisions, actions, owners, and deadlines while marking unsupported details as unknown.
+                    Review AI-generated output before relying on it.
+                </p>
+                <div class="feature-row" aria-label="Core capabilities">
+                    <div class="feature-chip">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2H7V3Zm-2 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm2 4v2h10v-2H7Zm0 4v2h7v-2H7Z"/></svg>
+                        Time-coded transcript
+                    </div>
+                    <div class="feature-chip">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.6 17.3-4.9-4.9 2.1-2.1 2.8 2.8 7.6-7.6 2.1 2.1-9.7 9.7Z"/></svg>
+                        Decisions and actions
+                    </div>
+                    <div class="feature-chip">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v3h6V2h2v3h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3V2Zm13 8H4v10h16V10Zm-8 2v3h3v2h-5v-5h2Z"/></svg>
+                        Deadlines and owners
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <div class="signal-orbit orbit-large"></div>
+                <div class="signal-orbit orbit-medium"></div>
+                <div class="signal-core">
+                    <svg viewBox="0 0 64 64"><path d="M32 7a10 10 0 0 0-10 10v15a10 10 0 0 0 20 0V17A10 10 0 0 0 32 7Zm-6 10a6 6 0 0 1 12 0v15a6 6 0 0 1-12 0V17Zm-9 12v3a15 15 0 0 0 13 14.9V53h-8v4h20v-4h-8v-6.1A15 15 0 0 0 47 32v-3h-4v3a11 11 0 0 1-22 0v-3h-4Z"/></svg>
+                </div>
+                <div class="floating-note note-one"><span></span>Evidence-linked insight</div>
+                <div class="floating-note note-two"><span></span>Actions ready for review</div>
+            </div>
+        </section>
+
+        <section class="workspace" aria-labelledby="workspace-title">
+            <div class="workspace-heading">
+                <div>
+                    <span class="section-kicker">Start processing</span>
+                    <h2 id="workspace-title">Bring in your meeting</h2>
+                </div>
+                <p>Supported formats: {{ supported_extensions | join(', ') }} &middot; Up to {{ max_upload_mb }} MB</p>
+            </div>
+
+            <div class="workspace-layout">
+                <section class="input-card glass-card" aria-label="Meeting input">
+                    <div class="input-tabs" role="tablist" aria-label="Audio input method">
+                        <button class="input-tab is-active" id="upload-tab" type="button" role="tab" aria-selected="true" aria-controls="upload-panel" data-mode="upload">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 16V7.8L8.4 10.4 7 9l5-5 5 5-1.4 1.4L13 7.8V16h-2Zm-5 4a3 3 0 0 1-3-3v-3h2v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3h2v3a3 3 0 0 1-3 3H6Z"/></svg>
+                            Upload file
+                        </button>
+                        <button class="input-tab" id="record-tab" type="button" role="tab" aria-selected="false" aria-controls="record-panel" data-mode="recording" tabindex="-1">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v5a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5Zm-3 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0V7Zm-5 4v1a8 8 0 0 0 7 7.9V22h2v-2.1A8 8 0 0 0 20 12v-1h-2v1a6 6 0 0 1-12 0v-1H4Z"/></svg>
+                            Record live
+                        </button>
+                    </div>
+
+                    <label class="context-field" for="meeting-context">
+                        <span class="context-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v2h4v16H5V5h4V3Zm2 2h2v2h-2V5ZM8 11v2h8v-2H8Zm0 4v2h6v-2H8Z"/></svg></span>
+                        <span class="context-copy">
+                            <b>Vocabulary hints for Whisper <em>optional</em></b>
+                            <small id="context-help">Add names, products, companies, or specialist terms to improve transcription recognition.</small>
+                            <input id="meeting-context" type="text" maxlength="500" dir="auto" autocomplete="off" aria-describedby="context-help context-count" placeholder="For example: NimoVerse, Project Atlas, Dr. Morgan, FastAPI">
+                        </span>
+                        <span class="context-count" id="context-count" dir="ltr">0 / 500</span>
+                    </label>
+
+                    <div class="processing-consent" id="processing-consent">
+                        <span class="consent-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2Zm0 2a5 5 0 0 1 2.8 9.1l-.8.6V16h-4v-2.3l-.8-.6A5 5 0 0 1 12 4ZM8 20h8v2H8v-2Z"/></svg>
+                        </span>
+                        <div>
+                            <strong>Review data use before processing</strong>
+                            <p>
+                                Audio and vocabulary hints pass through this local server to OpenAI for transcription and analysis.
+                                API usage may consume paid quota. By choosing Analyze, you confirm that you have permission to process the recording.
+                                Temporary audio is removed after normal processing. Crash remnants are purged after the configured TTL on a later health check, submission, or restart; provider retention follows your OpenAI account settings.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="input-status is-checking" id="input-status" role="status" aria-live="polite" aria-atomic="true">
+                        <span class="input-status-dot" aria-hidden="true"></span>
+                        <div><strong id="input-status-title">Checking service readiness</strong><p id="input-status-message">Analysis controls will unlock when the local server is ready.</p></div>
+                        <button class="text-action" id="retry-health" type="button" hidden>Check again</button>
+                    </div>
+
+                    <div class="input-panel" id="upload-panel" role="tabpanel" aria-labelledby="upload-tab">
+                        <input id="audio-file" type="file" hidden accept=".mp3,.mp4,.mpeg,.mpga,.m4a,.wav,.webm,video/mp4">
+                        <label class="dropzone" id="dropzone" for="audio-file" tabindex="0" role="button" aria-describedby="processing-consent">
+                            <span class="upload-icon" aria-hidden="true">
+                                <svg viewBox="0 0 32 32"><path d="M9 27h14a6 6 0 0 0 1.1-11.9A8.5 8.5 0 0 0 7.8 12 7.5 7.5 0 0 0 9 27Zm0-3a4.5 4.5 0 1 1 .9-8.9l1.2.2.3-1.2a5.5 5.5 0 0 1 10.7 1.8v2h1a3 3 0 0 1 0 6.1H18v-7.8l2.2 2.2 2.1-2.1-5.8-5.8-5.8 5.8 2.1 2.1 2.2-2.2V24H9Z"/></svg>
+                            </span>
+                            <strong>Drop your meeting file here</strong>
+                            <span>or click to choose a file</span>
+                            <small>Audio or video &middot; up to {{ max_upload_mb }} MB</small>
+                        </label>
+
+                        <div class="file-preview" id="file-preview" hidden>
+                            <div class="file-type-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5V2Zm9 2.8V8h3.2L14 4.8ZM8 12v2h8v-2H8Zm0 4v2h6v-2H8Z"/></svg>
+                            </div>
+                            <div class="file-copy">
+                                <strong id="file-name">—</strong>
+                                <span><b id="file-size">—</b><i></i><b id="file-duration">Reading duration</b></span>
+                            </div>
+                            <button class="icon-button" id="remove-file" type="button" aria-label="Remove selected file">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.8 6.4 4.2 4.2 4.2-4.2 1.4 1.4-4.2 4.2 4.2 4.2-1.4 1.4-4.2-4.2-4.2 4.2-1.4-1.4 4.2-4.2-4.2-4.2 1.4-1.4Z"/></svg>
+                            </button>
+                            <audio id="upload-audio-preview" controls preload="metadata" hidden></audio>
+                        </div>
+
+                        <button class="primary-button wide-button" id="analyze-upload" type="button" aria-describedby="processing-consent" disabled>
+                            <span>Transcribe and analyze</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h10.2l-3.6-3.6L13 6l6 6-6 6-1.4-1.4 3.6-3.6H5v-2Z"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="input-panel" id="record-panel" role="tabpanel" aria-labelledby="record-tab" hidden>
+                        <div class="recorder-stage" id="recorder-stage">
+                            <div class="recorder-topline">
+                                <div class="recording-state" id="recording-state" role="status" aria-live="polite" aria-atomic="true">
+                                    <span class="recording-state-dot"></span>
+                                    <span id="recording-state-text">Ready to record</span>
+                                </div>
+                                <time id="recording-timer" datetime="PT0S" dir="ltr">00:00</time>
+                            </div>
+
+                            <div class="wave-shell">
+                                <canvas id="waveform" width="760" height="150" aria-hidden="true"></canvas>
+                                <div class="wave-placeholder" id="wave-placeholder">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+
+                            <div class="silence-meter" id="silence-meter" role="progressbar" aria-label="Silence auto-stop countdown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+                                <div class="silence-meter-label">
+                                    <span>Silence detected</span>
+                                    <b id="silence-countdown" dir="ltr">—</b>
+                                </div>
+                                <div class="silence-meter-track"><span id="silence-meter-fill"></span></div>
+                            </div>
+
+                            <div class="recorder-controls">
+                                <button class="record-button" id="start-recording" type="button">
+                                    <span class="record-button-icon">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v5a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5Zm-3 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0V7Zm-5 4v1a8 8 0 0 0 7 7.9V22h2v-2.1A8 8 0 0 0 20 12v-1h-2v1a6 6 0 0 1-12 0v-1H4Z"/></svg>
+                                    </span>
+                                    <span>Start recording</span>
+                                </button>
+                                <button class="danger-button" id="stop-recording" type="button" hidden>
+                                    <span class="stop-square"></span>
+                                    Stop recording
+                                </button>
+                                <button class="ghost-button" id="cancel-recording" type="button" hidden>Cancel recording</button>
+                            </div>
+                        </div>
+
+                        <div class="recording-preview" id="recording-preview" hidden>
+                            <div class="recording-preview-heading">
+                                <span class="file-type-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v5a5 5 0 0 0 10 0V7a5 5 0 0 0-5-5Zm-3 5a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0V7Z"/></svg></span>
+                                <div><span class="section-kicker">Recording ready for review</span><strong id="recording-preview-name" dir="auto">Live recording</strong><small id="recording-preview-size">—</small></div>
+                            </div>
+                            <audio id="recording-audio-preview" controls preload="metadata"></audio>
+                            <p>Listen before using paid API quota. Nothing is sent for analysis until you choose Analyze recording.</p>
+                            <div class="recording-preview-actions">
+                                <button class="ghost-button" id="discard-recording" type="button">Discard recording</button>
+                                <button class="primary-button" id="analyze-recording" type="button" aria-describedby="processing-consent" disabled>Analyze recording</button>
+                            </div>
+                        </div>
+
+                        <div class="record-options">
+                            <label for="silence-duration">
+                                Auto-stop after silence
+                                <select id="silence-duration">
+                                    <option value="0" selected>Off — stop manually</option>
+                                    <option value="15">15 seconds of silence</option>
+                                    <option value="30">30 seconds of silence</option>
+                                    <option value="60">60 seconds of silence</option>
+                                </select>
+                            </label>
+                            <p>
+                                Before starting, obtain participant consent or another lawful basis where required.
+                                Capture begins immediately after microphone permission. Auto-stop is optional and does not submit by itself:
+                                every recording stops at a local review preview. Maximum recording time is 30 minutes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <section class="processing-panel" id="processing-panel" aria-labelledby="processing-title" hidden>
+                        <div class="processing-head">
+                            <div class="processing-spinner" aria-hidden="true"><span></span></div>
+                            <div>
+                                <span class="section-kicker">Processing</span>
+                                <h3 id="processing-title">Analyzing your meeting</h3>
+                            </div>
+                            <b id="progress-percent" dir="ltr">0%</b>
+                        </div>
+                        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="processing-message">
+                            <span id="progress-fill"></span>
+                        </div>
+                        <p id="processing-message" aria-live="polite">Uploading your file</p>
+                        <ol class="process-steps" aria-label="Processing stages">
+                            <li class="is-current" data-stage="upload"><span>1</span><b>Receive file</b></li>
+                            <li data-stage="transcription"><span>2</span><b>Whisper transcript</b></li>
+                            <li data-stage="analysis"><span>3</span><b>Analyze content</b></li>
+                            <li data-stage="completed"><span>4</span><b>Build report</b></li>
+                        </ol>
+                        <div class="processing-foot">
+                            <span>Elapsed: <b id="processing-timer" dir="ltr">00:00</b></span>
+                            <span>Long recordings can take several minutes.</span>
+                            <button class="ghost-button stop-waiting-button" id="stop-waiting" type="button">Stop waiting</button>
+                        </div>
+                    </section>
+                </section>
+
+                <aside class="trust-panel" aria-label="How processing works">
+                    <div class="trust-visual" aria-hidden="true">
+                        <div class="trust-ring"><span></span></div>
+                        <svg viewBox="0 0 48 48"><path d="M24 4 8 10.8v12.6C8 33.7 14.6 42.9 24 45.8c9.4-2.9 16-12.1 16-22.4V10.8L24 4Zm0 4.3 12 5.1v10c0 8-4.9 15.4-12 18-7.1-2.6-12-10-12-18v-10l12-5.1Zm-2 9.2v5.1l-4.1 4.1 2.8 2.8L24 26.2l3.3 3.3 2.8-2.8-4.1-4.1v-5.1h-4Z"/></svg>
+                    </div>
+                    <span class="section-kicker">Server-side credential boundary</span>
+                    <h3>Your API key stays on the local server</h3>
+                    <p>The browser sends audio to this local server, which forwards required content to OpenAI. Python reads your key from the <code>.env</code> file.</p>
+                    <ul>
+                        <li><span></span>Temporary audio is removed after normal processing; stale crash remnants are TTL-purged</li>
+                        <li><span></span>Model output is rendered without raw HTML</li>
+                        <li><span></span>Missing speakers and owners are shown as unknown when evidence is insufficient</li>
+                    </ul>
+                    <div class="model-card">
+                        <span>Transcription engine</span>
+                        <strong id="transcription-model">whisper-1</strong>
+                        <i></i>
+                        <span>Analysis engine</span>
+                        <strong id="analysis-model">OpenAI</strong>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="empty-results glass-card" id="empty-results" aria-label="Report status">
+            <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M13 7h38v50H13V7Zm5 5v40h28V12H18Zm5 8h18v4H23v-4Zm0 9h18v4H23v-4Zm0 9h11v4H23v-4Z"/></svg>
+                <span></span>
+            </div>
+            <div>
+                <span class="section-kicker">Meeting report</span>
+                <h2>Your intelligence report will appear here</h2>
+                <p>Once processing finishes, you will see the executive brief, evidence scorecard, decisions, commitments, follow-up plan, and complete transcript in one workspace.</p>
+            </div>
+        </section>
+
+        <section class="results" id="results" aria-labelledby="result-title" hidden>
+            <header class="results-header glass-card">
+                <div class="result-heading-copy">
+                    <span class="success-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.3 1.4-1.4 2.8 2.8 7.8-7.8 1.4 1.4-9.2 9.3Z"/></svg>Analysis complete</span>
+                    <h2 id="result-title" tabindex="-1">Meeting report</h2>
+                    <div class="result-meta">
+                        <span id="result-filename" dir="auto">—</span><i></i>
+                        <span id="result-duration" dir="ltr">00:00:00</span><i></i>
+                        <span id="result-processing-time">—</span>
+                    </div>
+                    <audio class="result-audio" id="result-audio" controls preload="metadata" hidden></audio>
+                </div>
+                <div class="result-actions">
+                    <button class="secondary-button" id="copy-report" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V3h13v13h-4v5H3V7h5Zm2 0h7v7h2V5h-9v2Zm5 2H5v10h10V9Z"/></svg>
+                        Copy report
+                    </button>
+                    <button class="secondary-button" id="print-report" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4h2a3 3 0 0 1 3 3v7h-5v4H7v-4H2v-7a3 3 0 0 1 3-3h2V3Zm2 2v2h6V5H9Zm6 14v-5H9v5h6Zm2-4h3v-5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v5h3v-3h10v3Zm0-5h2v2h-2v-2Z"/></svg>
+                        Print / PDF
+                    </button>
+                    <div class="download-menu">
+                        <button class="secondary-button" id="download-report" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6V3Zm-6 16h14v2H5v-2Z"/></svg>
+                            Markdown
+                        </button>
+                        <button class="icon-button bordered" id="download-json" type="button" aria-label="Download JSON output">{ }</button>
+                    </div>
+                    <button class="primary-button compact-button" id="new-analysis" type="button">New analysis</button>
+                </div>
+            </header>
+
+            <div class="stats-grid" aria-label="Meeting statistics">
+                <article class="stat-card"><span class="stat-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4V3Zm3 4v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h7v-2H7Z"/></svg></span><div><b id="stat-words" dir="ltr">0</b><span>Words transcribed</span></div></article>
+                <article class="stat-card"><span class="stat-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 17.2-5-5 2-2 3 3 8-8 2 2-10 10Z"/></svg></span><div><b id="stat-decisions" dir="ltr">0</b><span>Decisions detected</span></div></article>
+                <article class="stat-card"><span class="stat-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 3.4L17.9 8 12 10.6 6.1 8 12 5.4ZM5 10.3l6 2.7v6l-6-3.3v-5.4Zm8 8.7v-6l6-2.7v5.4L13 19Z"/></svg></span><div><b id="stat-actions" dir="ltr">0</b><span>Trackable actions</span></div></article>
+                <article class="stat-card"><span class="stat-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v3h6V2h2v3h3v17H4V5h3V2Zm11 9H6v9h12v-9Zm-6 2v3h3v2h-5v-5h2Z"/></svg></span><div><b id="stat-deadlines" dir="ltr">0</b><span>Important deadlines</span></div></article>
+                <article class="stat-card"><span class="stat-icon rose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v12H8l-3 3V3Zm2 2v8.2L7.2 13H17V5H7Zm2 2h6v2H9V7Zm0 3h5v2H9v-2Z"/></svg></span><div><b id="stat-commitments" dir="ltr">0</b><span>Explicit commitments</span></div></article>
+                <article class="stat-card"><span class="stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10V6l-8-4Zm0 2.2L18 7v5c0 3.8-2.4 6.8-6 7.9C8.4 18.8 6 15.8 6 12V7l6-2.8Zm-1 3.8v5.2l4 2.3 1-1.7-3-1.7V8h-2Z"/></svg></span><div><b id="stat-followups" dir="ltr">0</b><span>Follow-up items</span></div></article>
+            </div>
+
+            <article class="intelligence-hero glass-card" aria-labelledby="one-line-summary">
+                <div class="intelligence-copy">
+                    <span class="section-kicker">Meeting intelligence / executive view</span>
+                    <h3 id="one-line-summary" dir="auto">—</h3>
+                    <div class="intelligence-tags" aria-label="Analysis classification">
+                        <span>Meeting type <b id="meeting-type">—</b></span>
+                        <span>Outcome <b id="outcome-status">—</b></span>
+                        <span>Evidence quality <b id="evidence-quality">—</b></span>
+                        <span id="review-status">Review status pending</span>
+                    </div>
+                    <p id="evidence-quality-reason" dir="auto">—</p>
+                </div>
+                <div class="overall-score" id="overall-score-visual" role="img" aria-label="Overall score unavailable">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="score-ring-track" cx="60" cy="60" r="48" pathLength="100"></circle>
+                        <circle class="score-ring-value" id="overall-score-ring" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="0 100"></circle>
+                    </svg>
+                    <div><strong id="overall-score">—</strong><small>out of 100</small></div>
+                    <span>AI-estimated meeting structure</span>
+                    <small class="score-disclaimer">Model estimate, not a measure of individual performance.</small>
+                </div>
+            </article>
+
+            <div class="result-tabs" role="tablist" aria-label="Result views">
+                <button class="result-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="report-panel" id="report-tab" data-result-tab="report">Intelligence report</button>
+                <button class="result-tab" type="button" role="tab" aria-selected="false" aria-controls="transcript-panel" id="transcript-tab" data-result-tab="transcript" tabindex="-1">Full transcript</button>
+            </div>
+
+            <div id="report-panel" role="tabpanel" aria-labelledby="report-tab">
+                <nav class="report-jump-nav" aria-label="Jump to report section">
+                    <a href="#summary-section">Overview</a>
+                    <a href="#evidence-section">Evidence</a>
+                    <a href="#execution-section">Execution</a>
+                    <a href="#insights-section">Insights</a>
+                    <a href="#followup-section">Follow-up</a>
+                </nav>
+                <article class="summary-card glass-card report-anchor" id="summary-section">
+                    <div class="card-heading">
+                        <span class="heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+                        <div><span class="section-kicker">Executive summary</span><h3>Executive summary</h3></div>
+                    </div>
+                    <p id="executive-summary" dir="auto">—</p>
+                    <button class="text-action" id="copy-summary" type="button">Copy summary</button>
+                    <div class="topic-list" id="topic-list"></div>
+                    <div class="summary-foot">
+                        <span>Detected language: <b id="analysis-language">—</b></span>
+                        <span>Conversation tone: <b id="analysis-sentiment">—</b></span>
+                    </div>
+                </article>
+
+                <div class="analysis-dashboard-grid">
+                    <article class="brief-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4V3Zm3 4v2h10V7H7Zm0 4v2h10v-2H7Zm0 4v2h7v-2H7Z"/></svg></span>
+                            <div><span class="section-kicker">60-second brief</span><h3>Executive quick brief</h3></div>
+                        </div>
+                        <ol class="brief-list" id="management-brief"></ol>
+                    </article>
+
+                    <article class="scorecard-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18v2H3v-2Zm2-3 4-5 3 3 5-8 2 1-6.3 10.1L9.2 14 6.6 17.2 5 16Z"/></svg></span>
+                            <div><span class="section-kicker">Evidence-based scorecard</span><h3>Meeting scorecard</h3></div>
+                        </div>
+                        <div class="scorecard-metrics" id="scorecard-metrics"></div>
+                        <p class="scorecard-note" id="scorecard-note">Scores are model estimates grounded in transcript evidence.</p>
+                    </article>
+                </div>
+
+                <div class="report-grid">
+                    <article class="report-card glass-card span-two report-anchor" id="evidence-section">
+                        <div class="card-heading compact">
+                            <span class="heading-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.6l3.7 2.2-1 1.7-4.7-2.8V7h2Z"/></svg></span>
+                            <div><span class="section-kicker">Timeline</span><h3>Important moments</h3></div>
+                        </div>
+                        <div class="timeline" id="important-sections"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v2h4v16H5V5h4V3Zm2 2h2v2h-2V5ZM8 11v2h8v-2H8Zm0 4v2h6v-2H8Z"/></svg></span>
+                            <div><span class="section-kicker">Highlights</span><h3>Key points</h3></div>
+                        </div>
+                        <div class="stack-list" id="key-points"></div>
+                    </article>
+
+                    <article class="report-card glass-card quote-panel">
+                        <div class="card-heading compact with-counter">
+                            <span class="heading-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h6v7H8v4H4v-6a5 5 0 0 1 2-5Zm10 0h6v7h-4v4h-4v-6a5 5 0 0 1 2-5ZM8 7.2c-1.2.8-2 1.7-2 2.8v4h.2V10H10V7H8.3L8 7.2Zm10 0c-1.2.8-2 1.7-2 2.8v4h.2V10H20V7h-1.7l-.3.2Z"/></svg></span>
+                            <div><span class="section-kicker">Verbatim evidence</span><h3>Notable quotes</h3></div>
+                            <b id="quotes-counter">0 items</b>
+                        </div>
+                        <div class="quote-list" id="quote-highlights"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 17.2-5-5 2-2 3 3 8-8 2 2-10 10Z"/></svg></span>
+                            <div><span class="section-kicker">Outcomes</span><h3>Decisions and outcomes</h3></div>
+                        </div>
+                        <div class="stack-list" id="decisions-list"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5V4Zm2 2v12h10V6H7Zm2 2h6v2H9V8Zm0 4h6v2H9v-2Z"/></svg></span>
+                            <div><span class="section-kicker">Explicit commitments</span><h3>Explicit commitments</h3></div>
+                        </div>
+                        <div class="stack-list" id="commitments-list"></div>
+                    </article>
+
+                    <article class="report-card glass-card span-two report-anchor" id="execution-section">
+                        <div class="card-heading compact with-counter">
+                            <span class="heading-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h10v2H6v12h12v-8h2v10H4V4Zm14.6-1.4 2.8 2.8-9.7 9.7-3.5.7.7-3.5 9.7-9.7Z"/></svg></span>
+                            <div><span class="section-kicker">Action tracker</span><h3>Next actions</h3></div>
+                            <b id="actions-counter">0 items</b>
+                        </div>
+                        <div class="action-tracker-toolbar">
+                            <div class="action-progress-copy">
+                                <div><strong id="action-progress-label">0 of 0 complete</strong><span>Progress for this browser session only</span></div>
+                                <progress id="action-progress" max="1" value="0">0%</progress>
+                            </div>
+                            <div class="action-filters" role="group" aria-label="Filter actions">
+                                <button class="filter-chip is-active" type="button" data-action-filter="all" aria-pressed="true">All</button>
+                                <button class="filter-chip" type="button" data-action-filter="high" aria-pressed="false">High priority</button>
+                                <button class="filter-chip" type="button" data-action-filter="unassigned" aria-pressed="false">No owner</button>
+                                <button class="filter-chip" type="button" data-action-filter="no-deadline" aria-pressed="false">No deadline</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="actions-table">
+                                <thead><tr><th>Done</th><th>Action</th><th>Owner</th><th>Deadline</th><th>Priority</th><th>Mentioned at</th></tr></thead>
+                                <tbody id="actions-table-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="action-cards" id="action-cards"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon rose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v3h6V2h2v3h3v17H4V5h3V2Zm11 9H6v9h12v-9Zm-6 2v3h3v2h-5v-5h2Z"/></svg></span>
+                            <div><span class="section-kicker">Deadlines</span><h3>Deadlines and dates</h3></div>
+                        </div>
+                        <div class="stack-list" id="deadlines-list"></div>
+                    </article>
+
+                    <article class="report-card glass-card report-anchor" id="followup-section">
+                        <div class="card-heading compact">
+                            <span class="heading-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8v2H6v12h12v-6h2v8H4V4Zm14.6-1.4 2.8 2.8-8.7 8.7-3.5.7.7-3.5 8.7-8.7Z"/></svg></span>
+                            <div><span class="section-kicker">Recommended follow-up</span><h3>Suggested follow-up plan</h3></div>
+                        </div>
+                        <div class="followup-list" id="follow-up-plan"></div>
+                    </article>
+
+                    <article class="report-card glass-card report-anchor" id="insights-section">
+                        <div class="card-heading compact">
+                            <span class="heading-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v6H4V5Zm9 8h7v6h-7v-6ZM6 7v2h3V7H6Zm9 8v2h3v-2h-3ZM13 6h5v5h2V4h-7v2ZM4 13v7h7v-2H6v-5H4Z"/></svg></span>
+                            <div><span class="section-kicker">Diverging views</span><h3>Disagreements</h3></div>
+                        </div>
+                        <div class="insight-list" id="disagreements-list"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 1 4 12.7V18h-8v-3.3A7 7 0 0 1 12 2Zm0 2a5 5 0 0 0-2.8 9.1l.8.6V16h4v-2.3l.8-.6A5 5 0 0 0 12 4ZM8 20h8v2H8v-2Z"/></svg></span>
+                            <div><span class="section-kicker">Opportunities</span><h3>Opportunities and leverage</h3></div>
+                        </div>
+                        <div class="insight-list" id="opportunities-list"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5c0 3-2 4.2-3.2 5.2-.8.7-.8 1-.8 1.8h-2c0-1.8.4-2.5 1.6-3.5C13.8 9.5 15 8.7 15 7a3 3 0 1 0-6 0H7a5 5 0 0 1 5-5Zm-1 15h2v3h-2v-3Z"/></svg></span>
+                            <div><span class="section-kicker">Follow-up</span><h3>Open questions</h3></div>
+                        </div>
+                        <div class="simple-list" id="questions-list"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22L12 2Zm0 5.9L17.8 19H6.2L12 7.9ZM11 11v4h2v-4h-2Zm0 5v2h2v-2h-2Z"/></svg></span>
+                            <div><span class="section-kicker">Risks</span><h3>Risks and blockers</h3></div>
+                        </div>
+                        <div class="simple-list" id="risks-list"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v3h-2V2Zm0 17h2v3h-2v-3ZM2 11h3v2H2v-2Zm17 0h3v2h-3v-2ZM5.6 4.2 7.7 6.3 6.3 7.7 4.2 5.6l1.4-1.4Zm10.7 12.1 2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4ZM18.4 4.2l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1ZM6.3 16.3l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/></svg></span>
+                            <div><span class="section-kicker">Missing information</span><h3>Information gaps</h3></div>
+                        </div>
+                        <div class="insight-list" id="information-gaps"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5V3Zm2 2v14h10V5H7Zm2 3h6v2H9V8Zm0 4h6v2H9v-2Zm0 4h4v2H9v-2Z"/></svg></span>
+                            <div><span class="section-kicker">Next agenda</span><h3>Suggested next agenda</h3></div>
+                        </div>
+                        <div class="agenda-list" id="next-meeting-agenda"></div>
+                    </article>
+
+                    <article class="report-card glass-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM4 21v-3a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v3h-2v-3a3 3 0 0 0-3-3H9a3 3 0 0 0-3 3v3H4Z"/></svg></span>
+                            <div><span class="section-kicker">People & entities</span><h3>People and key entities</h3></div>
+                        </div>
+                        <div class="entity-list" id="entities-list"></div>
+                    </article>
+
+                    <article class="report-card glass-card span-two email-card">
+                        <div class="card-heading compact">
+                            <span class="heading-icon pink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm2 2v.5l7 4.7 7-4.7V7H5Zm14 10V9.9l-7 4.7-7-4.7V17h14Z"/></svg></span>
+                            <div><span class="section-kicker">Ready-to-edit draft</span><h3>Follow-up email draft</h3></div>
+                            <button class="secondary-button" id="copy-followup-email" type="button">Copy email</button>
+                        </div>
+                        <div class="email-draft">
+                            <div><span>Subject</span><strong id="followup-email-subject">—</strong></div>
+                            <pre id="followup-email-body">—</pre>
+                        </div>
+                        <p class="draft-disclaimer">This draft is generated from the structured analysis. Review it before sending.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div id="transcript-panel" role="tabpanel" aria-labelledby="transcript-tab" hidden>
+                <article class="transcript-card glass-card">
+                    <div class="transcript-toolbar">
+                        <div>
+                            <span class="section-kicker">Whisper transcript</span>
+                            <h3>Complete time-coded transcript</h3>
+                        </div>
+                        <div class="transcript-tools">
+                            <label class="search-box" for="transcript-search">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.7 13.3l4.3 4.2 1.4-1.4-4.2-4.3A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+                                <span class="sr-only">Search transcript</span>
+                                <input id="transcript-search" type="search" placeholder="Search the transcript..." autocomplete="off">
+                            </label>
+                            <button class="icon-button bordered" id="clear-transcript-search" type="button" aria-label="Clear transcript search" title="Clear search">×</button>
+                            <button class="secondary-button" id="copy-transcript" type="button">Copy transcript</button>
+                            <button class="secondary-button" id="download-transcript" type="button">Download TXT</button>
+                        </div>
+                    </div>
+                    <div class="transcript-results-note" id="transcript-results-note" aria-live="polite"></div>
+                    <div class="transcript-list" id="transcript-list"></div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand"><span></span>Meeting Lens AI</div>
+        <p><strong>Privately maintained by AIONEX during rights review · Not for redistribution.</strong> Temporary audio is removed after normal processing; stale crash remnants are purged after the configured TTL on later service activity. Review OpenAI account retention settings before processing sensitive content.</p>
+    </footer>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+        <div class="noscript-message">Enable JavaScript in your browser to record audio and view results.</div>
+    </noscript>
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>

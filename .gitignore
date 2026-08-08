@@ -1,0 +1,52 @@
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+secrets.*
+private.*
+
+# Private local change-control material
+.aionex/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Runtime data and generated output
+*.db
+*.sqlite
+*.sqlite3
+logs/
+uploads/
+output/
+tmp/
+temp/
+cache/
+dist/
+build/
+*.egg-info/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local test/browser artifacts
+test-results/
+playwright-report/
