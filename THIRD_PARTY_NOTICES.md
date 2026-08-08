@@ -9,7 +9,7 @@ rights review is open.
 
 ## Declared runtime dependencies
 
-Versions below match `requirements.txt` and `requirements.lock` at the time of
+Versions below match `requirements.txt` and `requirements-lock.txt` at the time of
 this review. Each dependency remains subject to its own license and notices.
 
 | Package | Version | Purpose in this project | Upstream license | Upstream |
@@ -21,7 +21,7 @@ this review. Each dependency remains subject to its own license and notices.
 | pydub | 0.25.1 | Large-audio decoding, conversion, and chunking | MIT | [jiaaro/pydub](https://github.com/jiaaro/pydub) |
 | Werkzeug | 3.1.8 | WSGI and HTTP utilities used directly and by Flask | BSD-3-Clause | [pallets/werkzeug](https://github.com/pallets/werkzeug) |
 
-The locked environment also contains transitive packages. `requirements.lock` is
+The locked environment also contains transitive packages. `requirements-lock.txt` is
 the canonical version inventory; a distribution review must collect and preserve
 the license text and notices for every locked package, including transitive
 dependencies. Do not treat the table above as an exhaustive redistribution notice.

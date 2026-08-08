@@ -75,7 +75,7 @@ files locally.
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --disable-pip-version-check -r requirements.lock
+python -m pip install --disable-pip-version-check -r requirements-lock.txt
 Copy-Item .env.example .env
 ```
 
@@ -146,7 +146,7 @@ python -m ruff format --check .
 python -m bandit -q -r main.py -x tests
 python -m pytest -q
 node --check static\script.js
-python -m pip_audit -r requirements.lock --no-deps --disable-pip
+python -m pip_audit -r requirements-lock.txt --no-deps --disable-pip
 ```
 
 No live paid-provider integration claim is made by these offline checks.

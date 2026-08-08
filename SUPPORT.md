@@ -23,7 +23,7 @@ secret and path patterns, but operators must still inspect logs before sharing.
 ## Self-service checks
 
 1. Confirm Python 3.12 is active and dependencies were installed from
-   `requirements.lock` or `requirements-dev.txt`.
+   `requirements-lock.txt` or `requirements-dev.txt`.
 2. Confirm `OPENAI_API_KEY` is configured server-side and that the selected models
    are available to the account.
 3. Open `/api/health` locally and review readiness, FFmpeg/FFprobe availability,

@@ -40,7 +40,7 @@ permission.
    python -m ruff format --check .
    python -m pytest -q
    node --check static/script.js
-   python -m pip_audit -r requirements.lock --no-deps --disable-pip
+   python -m pip_audit -r requirements-lock.txt --no-deps --disable-pip
    ```
 
 6. Review the patch for secrets, personal data, unsafe HTML execution sinks,
